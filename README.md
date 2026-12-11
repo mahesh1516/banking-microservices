@@ -198,3 +198,6 @@ The service layer encapsulates those boundaries for later integration.
 To stop local application processes, use Ctrl+C in their terminals. PostgreSQL
 and Kafka retain local state. The checked-in database script is for
 initialization. Use a disposable local instance for a clean repeatable lab.
+## Gateway health check
+
+After starting the API Gateway, run `curl -fsS http://127.0.0.1:8080/actuator/health` from the Ubuntu terminal. A healthy Gateway returns `"status":"UP"`.
