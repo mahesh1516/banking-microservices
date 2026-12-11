@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8086}
+  address: "${BANK_BIND:127.0.0.1}"
+spring:
+  application:
+    name: payment-service
+  config:
+    import: "configserver:${BANK_CONFIG_URL:http://localhost:8080/config}"
+  cloud:
+    loadbalancer:
+      cache:
+        enabled: false
+    config:
+      username: "${BANK_CONFIG_USER}"
+      password: "${BANK_CONFIG_PASSWORD}"
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 2000
+            readTimeout: 5000
+  datasource:
+    url: "${BANK_DB_BASE:jdbc:postgresql://localhost:5432/}payment_service"
+    username: payment_service
+    password: "${BANK_DB_PASSWORD}"
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+eureka:
+  instance:
+    hostname: "${BANK_HOST:localhost}"
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: "${BANK_EUREKA_URL}"
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+bank:
+  security:
+    public-key: "${BANK_PUBLIC_KEY:keys/public.pem}"
+    issuer: "${BANK_ISSUER:banking-local}"
+    internal-token: "${BANK_INTERNAL_TOKEN}"
