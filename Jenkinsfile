@@ -35,5 +35,16 @@ pipeline {
         sh 'mvn -B clean verify'
     }
 }
+
+        stage('Build API Gateway Image') {
+    steps {
+        sh '''
+            set -eu
+            image="banking-api-gateway:ci-${BUILD_NUMBER}"
+            docker build -f api-gateway/Dockerfile -t "$image" api-gateway
+            docker image ls "$image"
+        '''
+    }
+}
     }
 }
