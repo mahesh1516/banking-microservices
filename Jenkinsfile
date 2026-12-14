@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'git log -1 --format="Checked-out commit: %h %s"'
+            }
+        }
+
+        stage('Verify repository files') {
+            steps {
+                sh '''
+                    set -eu
+                    test -f pom.xml
+                    echo "Root POM found"
+
+                    test -f api-gateway/Dockerfile
+                    echo "Gateway Dockerfile found"
+                '''
+            }
+        }
+    }
+}
