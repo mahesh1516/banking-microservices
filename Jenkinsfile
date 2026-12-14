@@ -40,6 +40,14 @@ pipeline {
     steps {
         sh '''
             set -eu
+
+            printf 'Jenkins node: %s\n' "${NODE_NAME:-unknown}"
+            printf 'PATH: %s\n' "$PATH"
+           command -v docker || {
+          echo 'Docker CLI is missing from this build shell PATH'
+            exit 1
+             }
+            docker version
             image="banking-api-gateway:ci-${BUILD_NUMBER}"
             docker build -f api-gateway/Dockerfile -t "$image" api-gateway
             docker image ls "$image"
