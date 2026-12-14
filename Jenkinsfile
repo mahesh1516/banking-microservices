@@ -25,5 +25,15 @@ pipeline {
                 '''
             }
         }
+
+        stage('Maven Build') {
+    tools {
+        maven 'maven-3.9'
+    }
+    steps {
+        sh 'mvn -version'
+        sh 'mvn -B clean verify'
+    }
+}
     }
 }
