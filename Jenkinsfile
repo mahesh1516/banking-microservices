@@ -56,9 +56,23 @@ pipeline {
             
 }
 
-       stage('Trivy Preflight') {
+     stage('Scan API Gateway Image') {
     steps {
-        sh 'docker run --rm aquasec/trivy:0.69.3 --version'
+        sh '''
+            set -eu
+            image="banking-api-gateway:ci-${BUILD_NUMBER}"
+            archive="$(mktemp "$PWD/gateway-image.XXXXXX")"
+            trap 'rm -f "$archive"' EXIT
+
+            docker save --output "$archive" "$image"
+            docker run --rm \
+                --mount "type=bind,source=$archive,target=/scan/image.tar,readonly" \
+                aquasec/trivy:0.69.3 image \
+                --input /scan/image.tar \
+                --scanners vuln \
+                --severity CRITICAL \
+                --exit-code 1
+        '''
     }
 }
     }
