@@ -56,9 +56,9 @@ pipeline {
             
 }
 
-        stage('Trivy Preflight') {
+       stage('Trivy Preflight') {
     steps {
-        sh 'trivy --version'
+        sh 'docker run --rm aquasec/trivy:0.69.3 --version'
     }
 }
     }
