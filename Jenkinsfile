@@ -53,6 +53,13 @@ pipeline {
             docker image ls "$image"
         '''
     }
+            
+}
+
+        stage('Trivy Preflight') {
+    steps {
+        sh 'trivy --version'
+    }
 }
     }
 }
